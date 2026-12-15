@@ -1,0 +1,152 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/title"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <!-- ImageButton с векторной иконкой «i» → AuthorActivity -->
+    <ImageButton
+        android:id="@+id/btnAuthor"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_info"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/author_title"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp" />
+
+    <!-- Поле ввода суммы -->
+    <EditText
+        android:id="@+id/etAmount"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_amount"
+        android:inputType="numberDecimal"
+        android:textSize="18sp"
+        android:padding="16dp"
+        android:background="@drawable/bg_result"
+        android:layout_marginTop="32dp"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Выбор валюты «Из»: 4 кнопки в горизонтальном LinearLayout -->
+    <TextView
+        android:id="@+id/tvFromLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/from_label"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/etAmount"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/llFrom"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvFromLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button android:id="@+id/btnFromRub" style="@style/CurrencyButton" android:text="@string/currency_rub" />
+        <Button android:id="@+id/btnFromUsd" style="@style/CurrencyButton" android:text="@string/currency_usd" />
+        <Button android:id="@+id/btnFromEur" style="@style/CurrencyButton" android:text="@string/currency_eur" />
+        <Button android:id="@+id/btnFromCny" style="@style/CurrencyButton" android:text="@string/currency_cny" />
+    </LinearLayout>
+
+    <!-- Выбор валюты «В» -->
+    <TextView
+        android:id="@+id/tvToLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/to_label"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/llFrom"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/llTo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tvToLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button android:id="@+id/btnToRub" style="@style/CurrencyButton" android:text="@string/currency_rub" />
+        <Button android:id="@+id/btnToUsd" style="@style/CurrencyButton" android:text="@string/currency_usd" />
+        <Button android:id="@+id/btnToEur" style="@style/CurrencyButton" android:text="@string/currency_eur" />
+        <Button android:id="@+id/btnToCny" style="@style/CurrencyButton" android:text="@string/currency_cny" />
+    </LinearLayout>
+
+    <!-- Кнопка «Рассчитать» -->
+    <Button
+        android:id="@+id/btnCalculate"
+        style="@style/StyledButton"
+        android:text="@string/btn_calculate"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/llTo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Блок результата: иконка валюты + текст -->
+    <LinearLayout
+        android:id="@+id/llResult"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:background="@drawable/bg_result"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/btnCalculate"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Иконка валюты (меняется через setImageResource) -->
+        <ImageView
+            android:id="@+id/ivCurrency"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_rub"
+            android:background="#2196F3"
+            android:padding="4dp" />
+
+        <!-- Итоговый текст (меняется через setText) -->
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/result_default"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginStart="12dp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

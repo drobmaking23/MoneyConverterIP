@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Конвертер валют</string>
+    <string name="title">Конвертер валют</string>
+    <string name="hint_amount">Введите сумму</string>
+    <string name="btn_calculate">Рассчитать</string>
+    <string name="from_label">Из:</string>
+    <string name="to_label">В:</string>
+    <string name="result_default">Результат: —</string>
+    <string name="error_empty">Введите сумму</string>
+    <string name="error_invalid">Некорректная сумма</string>
+
+    <!-- Информация об авторе -->
+    <string name="author_info">Индивидуальный проект на тему «Конвертер валют» по дисциплине «МДК.01.03. Разработка мобильных приложений». Проект подготовил студент Дробошевский Т.М. группы 402-ИС-23.</string>
+    <string name="btn_back">Назад</string>
+    <string name="author_title">Об авторе</string>
+
+    <!-- Названия валют -->
+    <string name="currency_rub">RUB</string>
+    <string name="currency_usd">USD</string>
+    <string name="currency_eur">EUR</string>
+    <string name="currency_cny">CNY</string>
+</resources>
